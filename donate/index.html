@@ -182,22 +182,8 @@
         .mock-right { font-weight: 800; color: var(--pv-txt); font-size: 15px; transition: color 0.4s; }
         .nick-wrap { position: relative; display: inline-block; width: fit-content; max-width: 100%; }
         .mock-nick { font-weight: 900; font-size: 17px; color: var(--pv-txt); position: relative; z-index: 5; white-space: nowrap; }
-        .overlay-canvas { position: absolute; top: -80px; left: -80px; width: calc(100% + 160px); height: calc(100% + 160px); pointer-events: none; z-index: 10; }
-
-        /* ник: те же правила, что в расширении */
-        .custom-nick { background-image: var(--n-bg); background-size: var(--n-size) 100%; -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent; color: transparent; display: inline-block; filter: drop-shadow(0 0 12px var(--n-shadow));
-            padding: 10px 15px; margin: -10px -15px; transition: filter 0.3s; }
-        .anim-wave { animation: fpt-wave var(--n-dur) ease-in-out infinite alternate; }
-        .anim-pulse { animation: fpt-pulse var(--n-dur) infinite; }
-        .anim-glitch { animation: fpt-glitch calc(var(--n-dur) / 2) infinite linear alternate-reverse; }
-        .anim-wave.anim-pulse { animation: fpt-wave var(--n-dur) ease-in-out infinite alternate, fpt-pulse var(--n-dur) infinite; }
-        .anim-wave.anim-glitch { animation: fpt-wave var(--n-dur) ease-in-out infinite alternate, fpt-glitch calc(var(--n-dur) / 2) infinite linear alternate-reverse; }
-        .anim-pulse.anim-glitch { animation: fpt-pulse var(--n-dur) infinite, fpt-glitch calc(var(--n-dur) / 2) infinite linear alternate-reverse; }
-        .anim-wave.anim-pulse.anim-glitch { animation: fpt-wave var(--n-dur) ease-in-out infinite alternate, fpt-pulse var(--n-dur) infinite, fpt-glitch calc(var(--n-dur) / 2) infinite linear alternate-reverse; }
-        @keyframes fpt-wave { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
-        @keyframes fpt-pulse { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 15px var(--n-shadow)); } 50% { opacity: 0.4; filter: drop-shadow(0 0 2px var(--n-shadow)); } }
-        @keyframes fpt-glitch { 0% { transform: skew(0deg); } 20% { transform: skew(-15deg); } 21% { transform: skew(15deg); } 25% { transform: skew(0deg); } 100% { transform: skew(0deg); } }
+        /* ник рисует nick_fx.js, тот же файл, что в расширении: превью совпадает с FunPay */
+        #nick-fx { display: inline-flex; }
 
         /* инструменты */
         .tools { padding: 18px; display: flex; flex-direction: column; gap: 18px; }
@@ -418,8 +404,8 @@
                     <img src="https://funpay.com/img/layout/avatar.png" class="mock-ava" alt="">
                     <div class="mock-info">
                         <div class="nick-wrap" id="ov-wrap">
-                            <canvas class="overlay-canvas" id="ov-cvs"></canvas>
-                            <div class="mock-nick custom-nick" id="nick-el">NICK</div>
+                            <div class="mock-nick" id="nick-el" hidden>NICK</div>
+                            <span class="mock-nick" id="nick-fx"></span>
                         </div>
                         <div class="mock-sub"><span class="material-icons-round" style="font-size:13px">star</span><span>6821</span></div>
                     </div>
@@ -537,6 +523,7 @@
         </div>
     </dialog>
 
+    <script src="/donate/nick_fx.js"></script>
     <script>
     (() => {
         const $ = (id) => document.getElementById(id);
@@ -640,7 +627,6 @@ void main(){
         const d1 = $('d1'), d2 = $('d2'), d3 = $('d3'), dp = $('dp');
         const angle = $('angle'), scale = $('scale'), speed = $('speed');
         const nickEl = $('nick-el');
-        const ovCvs = $('ov-cvs');
         let useC3 = true, partColor = null, currentOverlay = 'fire';
         const ANIMS = ['glow', 'wave', 'pulse', 'glitch'];
         const OVS = ['none', 'fire', 'snow', 'sparks', 'matrix', 'lightning', 'smoke', 'stars', 'orbs'];
@@ -715,7 +701,33 @@ void main(){
             setSlide(scale, scale.value + '%');
             setSlide(speed, speed.value + ' с');
             document.querySelectorAll('.ov').forEach((b) => b.classList.toggle('active', b.dataset.val === currentOverlay));
-            ovCvs.style.zIndex = ['smoke', 'snow', 'matrix', 'stars'].includes(currentOverlay) ? '1' : '10';
+            renderNick();
+        }
+
+        // ───────── ник в превью: тот же движок, что в расширении ─────────
+        if (window.NickFX) { NickFX.injectCss(); NickFX.config.budget = 40; }
+        const nickFx = $('nick-fx');
+        let nickTimer = 0, nickSig = '';
+        function renderNick() {
+            clearTimeout(nickTimer);
+            // пока крутят ползунок, ник пересобирается не чаще раза в 90 мс
+            nickTimer = setTimeout(() => {
+                if (!window.NickFX) return;
+                const cfg = NickFX.clean({ c1: c1.value, c2: c2.value, c3: useC3 ? c3.value : null, ang: angle.value, scl: scale.value, spd: speed.value,
+                    an: activeAnims(), ov: currentOverlay, pc: partColor, ft: currentFont });
+                if (!cfg) return;
+                const text = nickEl.textContent.trim() || 'NICK';
+                const sig = JSON.stringify([cfg, text]);
+                if (sig === nickSig) return;
+                nickSig = sig;
+                const old = nickFx.firstElementChild;
+                const wrap = NickFX.create(cfg, text);
+                // старое пламя держим, пока новое не нарисовалось: огонь не мигает при смене цвета
+                const oldBox = old && old.querySelector('.nfx-fbox');
+                const fa = wrap.querySelector('.nfx-fa');
+                if (oldBox && fa) { fa.appendChild(oldBox); wrap.classList.add('nfx-lit'); }
+                nickFx.replaceChildren(wrap);
+            }, nickSig ? 90 : 0);
         }
 
         c1.addEventListener('input', render);
@@ -736,7 +748,7 @@ void main(){
             }
             render();
         }));
-        document.querySelectorAll('.ov').forEach((btn) => btn.addEventListener('click', () => { currentOverlay = btn.dataset.val; ovParts = []; render(); }));
+        document.querySelectorAll('.ov').forEach((btn) => btn.addEventListener('click', () => { currentOverlay = btn.dataset.val; render(); }));
 
         function setAnims(list) {
             document.querySelectorAll('.eff').forEach((b) => b.classList.toggle('active', list.includes(b.dataset.val)));
@@ -748,7 +760,7 @@ void main(){
             speed.value = Math.floor(Math.random() * 5) + 1;
             render();
         });
-        $('btn-rand-ov').addEventListener('click', () => { currentOverlay = pick(OVS.filter((o) => o !== currentOverlay)); ovParts = []; render(); });
+        $('btn-rand-ov').addEventListener('click', () => { currentOverlay = pick(OVS.filter((o) => o !== currentOverlay)); render(); });
 
         // ───────── тема превью ─────────
         const THEMES = {
@@ -759,73 +771,6 @@ void main(){
             document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b));
             Object.entries(THEMES[b.dataset.theme]).forEach(([k, v]) => root.style.setProperty(k, v));
         }));
-
-        // ───────── частицы поверх ника (как в расширении) ─────────
-        const ovCtx = ovCvs.getContext('2d');
-        let ovParts = [];
-        function fitCanvas() {
-            const w = Math.round(ovCvs.offsetWidth), h = Math.round(ovCvs.offsetHeight);
-            if (w && h && (ovCvs.width !== w || ovCvs.height !== h)) { ovCvs.width = w; ovCvs.height = h; }
-        }
-        new ResizeObserver(fitCanvas).observe($('ov-wrap'));
-        const col = (r, g, b, a) => {
-            if (partColor) { const c = hexToRgb(partColor); return `rgba(${c.r}, ${c.g}, ${c.b}, ${a})`; }
-            return `rgba(${r}, ${g}, ${b}, ${a})`;
-        };
-        function tick() {
-            requestAnimationFrame(tick);
-            if (!$('editor').classList.contains('show')) return;
-            const w = ovCvs.width || 150, h = ovCvs.height || 180;
-            ovCtx.clearRect(0, 0, w, h);
-            ovCtx.globalCompositeOperation = 'source-over';
-            const tx = 80, tw = Math.max(10, w - 160), base = h / 2 + 15, top = h / 2 - 2;
-            const P = ovParts, o = currentOverlay;
-            if (o === 'fire') {
-                ovCtx.globalCompositeOperation = 'screen';
-                for (let i = 0; i < 2; i++) if (Math.random() < 0.6) P.push({ x: tx + 4 + Math.random() * (tw - 8), y: top + Math.random() * 4, s: Math.random() * 4 + 2, sy: -Math.random() * 1.2 - 0.5, sx: (Math.random() - 0.5) * 0.8, a: 1 });
-                for (const p of P) { p.y += p.sy; p.x += p.sx + Math.sin(p.y * 0.1) * 0.3; p.s *= 0.94; p.a -= 0.04;
-                    ovCtx.fillStyle = col(255, Math.max(0, 220 * p.a), 0, Math.max(0, p.a)); ovCtx.beginPath(); ovCtx.arc(p.x, p.y, Math.max(0, p.s), 0, Math.PI * 2); ovCtx.fill(); }
-                ovParts = P.filter((p) => p.a > 0 && p.s > 0.5);
-            } else if (o === 'snow') {
-                if (Math.random() < 0.2) P.push({ x: Math.random() * w, y: 0, s: Math.random() * 2.5 + 1, sy: Math.random() + 0.5, sx: Math.random() - 0.5 });
-                for (const p of P) { p.y += p.sy; p.x += p.sx; ovCtx.fillStyle = col(255, 255, 255, Math.max(0, (h - p.y) / h)); ovCtx.beginPath(); ovCtx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ovCtx.fill(); }
-                ovParts = P.filter((p) => p.y <= h);
-            } else if (o === 'sparks') {
-                ovCtx.globalCompositeOperation = 'screen';
-                if (Math.random() < 0.3) P.push({ x: tx + Math.random() * tw, y: base - 5, s: Math.random() * 2 + 1, sy: -Math.random() * 4 - 1, sx: Math.random() * 3 - 1.5, a: 1 });
-                for (const p of P) { p.y += p.sy; p.x += p.sx; p.a -= 0.03; ovCtx.fillStyle = col(255, 255, 50, Math.max(0, p.a)); ovCtx.fillRect(p.x, p.y, p.s, p.s * 2); }
-                ovParts = P.filter((p) => p.a > 0);
-            } else if (o === 'matrix') {
-                if (Math.random() < 0.15) P.push({ x: Math.floor(Math.random() * (w / 12)) * 12, y: 0, t: String.fromCharCode(0x30A0 + Math.random() * 96) });
-                ovCtx.font = '14px monospace';
-                for (const p of P) { p.y += 3; ovCtx.fillStyle = col(0, 255, 0, Math.max(0, (h - p.y) / h)); ovCtx.fillText(p.t, p.x, p.y); }
-                ovParts = P.filter((p) => p.y <= h);
-            } else if (o === 'lightning') {
-                ovCtx.globalCompositeOperation = 'screen';
-                if (Math.random() < 0.05) {
-                    ovCtx.strokeStyle = col(150, 255, 255, 0.9); ovCtx.lineWidth = 2; ovCtx.beginPath();
-                    let lx = 60 + Math.random() * Math.max(10, w - 120), ly = 0; ovCtx.moveTo(lx, ly);
-                    while (ly < h) { lx += Math.random() * 30 - 15; ly += Math.random() * 20 + 10; ovCtx.lineTo(lx, ly); }
-                    ovCtx.stroke();
-                }
-            } else if (o === 'smoke') {
-                if (Math.random() < 0.1) P.push({ x: tx + Math.random() * tw, y: base - 2, s: Math.random() * 5 + 3, sy: -Math.random() * 0.5 - 0.2, sx: (Math.random() - 0.5) * 0.8, a: 0.2 });
-                for (const p of P) { p.y += p.sy; p.x += p.sx; p.s += 0.25; p.a -= 0.003; p.f = Math.min(1, p.y / 50, p.x / 40, (w - p.x) / 40);
-                    ovCtx.fillStyle = col(150, 150, 160, Math.max(0, p.a * p.f)); ovCtx.beginPath(); ovCtx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ovCtx.fill(); }
-                ovParts = P.filter((p) => p.a > 0 && p.f > 0);
-            } else if (o === 'stars') {
-                if (Math.random() < 0.3) P.push({ x: Math.random() * w, y: Math.random() * h, s: Math.random() * 2.5 + 0.5, a: 0, da: 0.04 });
-                for (const p of P) { p.a += p.da; if (p.a > 1) p.da = -0.02; ovCtx.fillStyle = col(255, 255, 255, Math.max(0, Math.min(1, p.a))); ovCtx.beginPath(); ovCtx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ovCtx.fill(); }
-                ovParts = P.filter((p) => p.a >= 0);
-            } else if (o === 'orbs') {
-                ovCtx.globalCompositeOperation = 'screen';
-                if (Math.random() < 0.1) P.push({ x: 0, y: base + 20, s: Math.random() * 6 + 3, sy: -Math.random() * 2 - 0.5, a: 0.8, ox: tx - 20 + Math.random() * (tw + 40), ang: Math.random() * Math.PI * 2 });
-                for (const p of P) { p.ang += 0.04; p.x = p.ox + Math.sin(p.ang) * 20; p.y += p.sy; p.a -= 0.015; ovCtx.fillStyle = col(220, 150, 255, Math.max(0, p.a)); ovCtx.beginPath(); ovCtx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ovCtx.fill(); }
-                ovParts = P.filter((p) => p.a > 0);
-            }
-            if (ovParts.length > 400) ovParts = ovParts.slice(-400);
-        }
-        requestAnimationFrame(tick);
 
         // ───────── пресеты ─────────
         const presets = [
@@ -862,6 +807,7 @@ void main(){
             document.querySelectorAll('.orb.ft').forEach((b) => b.classList.toggle('active', b.dataset.val === currentFont));
             const el = $('nick-el'), d = FONTS[currentFont];
             el.style.fontFamily = d ? d[0] : ''; el.style.fontSize = d ? d[1] : ''; el.style.letterSpacing = d ? d[2] : '';
+            renderNick();
         }
         document.querySelectorAll('.orb.ft').forEach((b) => b.addEventListener('click', () => setFont(b.dataset.val)));
         function applyPreset(p) {
@@ -874,7 +820,6 @@ void main(){
             currentOverlay = OVS.includes(p.ov) ? p.ov : 'none';
             if ('pc' in p) partColor = p.pc || null;
             if ('ft' in p) setFont(p.ft || '');
-            ovParts = [];
             render();
         }
         function randomAll() {
@@ -924,12 +869,11 @@ void main(){
         $('dlg-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('dlg-ok').click(); });
 
         // ───────── вход в редактор: втягивание, призма, вспышка, волны ─────────
-        function setNick(v) { nickEl.textContent = v; $('nick-label').textContent = v; $('nick-title').textContent = v; }
+        function setNick(v) { nickEl.textContent = v; $('nick-label').textContent = v; $('nick-title').textContent = v; renderNick(); }
         function openEditor() {
             $('intro').style.display = 'none';
             const ed = $('editor');
             ed.classList.remove('show'); void ed.offsetWidth; ed.classList.add('show');
-            requestAnimationFrame(fitCanvas);
             scrollTo(0, 0);
         }
         $('nick-form').addEventListener('submit', (e) => {

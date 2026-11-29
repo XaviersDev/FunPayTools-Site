@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сначала гимн</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@800&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #161616; --mute: #9a9a9a; --line: #ececec; --rec: #e5322d; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #fff; color: var(--ink);
+    font: 16px/1.4 "Golos Text", system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px; overflow: hidden;
+  }
+  main { width: 100%; max-width: 760px; text-align: center; }
+  .mascot {
+    width: 112px; height: 112px; border-radius: 50%; display: block; margin: 0 auto 28px;
+    transform-origin: 50% 85%; will-change: transform;
+  }
+  h1 {
+    font: 800 clamp(30px, 6vw, 62px)/1.04 "Geologica", system-ui, sans-serif;
+    letter-spacing: -0.035em; margin: 0 auto 44px; max-width: 14ch; text-wrap: balance;
+  }
+  .rec {
+    width: 84px; height: 84px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--ink); color: #fff; display: grid; place-items: center; margin: 0 auto;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .rec:hover { transform: scale(1.05); }
+  .rec:focus-visible { outline: 3px solid #8ab4ff; outline-offset: 4px; }
+  .rec svg { width: 30px; height: 30px; }
+  .rec .stop { display: none; width: 24px; height: 24px; border-radius: 5px; background: #fff; }
+  body.singing .rec { background: var(--rec); animation: beat 1.2s ease-in-out infinite; }
+  body.singing .rec svg { display: none; }
+  body.singing .rec .stop { display: block; }
+  @keyframes beat { 50% { box-shadow: 0 0 0 14px rgba(229, 50, 45, .12); } }
+  .bars { height: 64px; margin: 30px auto 12px; display: flex; align-items: center; justify-content: center; gap: 4px; opacity: 0; transition: opacity .3s; }
+  body.singing .bars { opacity: 1; }
+  .bars i { width: 4px; height: 4px; border-radius: 2px; background: var(--ink); display: block; }
+  .time { font-variant-numeric: tabular-nums; font-size: 15px; color: var(--mute); height: 22px; }
+  .hint { color: var(--mute); font-size: 15px; min-height: 22px; margin-top: 6px; }
+  .spin {
+    display: none; width: 34px; height: 34px; border-radius: 50%;
+    border: 3px solid var(--line); border-top-color: var(--ink); animation: rot .8s linear infinite;
+  }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  body.judging main { display: none; }
+  body.judging .spin { display: block; }
+  @media (prefers-reduced-motion: reduce) { body.singing .rec { animation: none; } .spin { animation-duration: 2s; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="mascot" id="mascot" src="https://funpay.com/img/layout/avatar.png" alt="" width="112" height="112">
+  <h1>Сначала спой гимн FunPay, а&nbsp;затем пустим:</h1>
+  <button class="rec" id="rec" aria-label="Начать запись">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>
+    </svg>
+    <span class="stop"></span>
+  </button>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="time" id="time">01:37</div>
+  <div class="hint" id="hint"></div>
+</main>
+<div class="spin" role="status" aria-label="Подождите"></div>
+
+<script>
+(() => {
+  const SING = 97;          // 01:37
+  const JUDGE_MS = 14000;   // "проверка" перед переходом
+  const N = 40;
+
+  const body = document.body;
+  const rec = document.getElementById('rec');
+  const bars = document.getElementById('bars');
+  const time = document.getElementById('time');
+  const hint = document.getElementById('hint');
+  const mascot = document.getElementById('mascot');
+  for (let i = 0; i < N; i++) bars.appendChild(document.createElement('i'));
+  const sticks = [...bars.children];
+
+  let stream = null, ctx = null, raf = 0, tick = 0, left = SING;
+  const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+
+  function stopMic() {
+    cancelAnimationFrame(raf); clearInterval(tick);
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (ctx) ctx.close().catch(() => {});
+    stream = null; ctx = null;
+    mascot.style.transform = '';
+    sticks.forEach(s => s.style.height = '4px');
+  }
+
+  function reset(msg) {
+    stopMic();
+    body.classList.remove('singing');
+    rec.setAttribute('aria-label', 'Начать запись');
+    left = SING; time.textContent = fmt(left);
+    hint.textContent = msg || '';
+  }
+
+  async function start() {
+    hint.textContent = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { hint.textContent = 'Этот браузер не умеет слушать. Гимн не засчитан.'; return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (_) {
+      hint.textContent = 'Без микрофона гимн не засчитать.';
+      return;
+    }
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const an = ctx.createAnalyser();
+    an.fftSize = 256; an.smoothingTimeConstant = 0.82;
+    ctx.createMediaStreamSource(stream).connect(an);
+    const data = new Uint8Array(an.frequencyBinCount);
+
+    body.classList.add('singing');
+    rec.setAttribute('aria-label', 'Остановить');
+    left = SING; time.textContent = fmt(left);
+
+    const draw = () => {
+      an.getByteFrequencyData(data);
+      let sum = 0;
+      for (let i = 0; i < N; i++) {
+        // зеркально от центра: середина полосы показывает низкие частоты
+        const k = Math.abs(i - (N - 1) / 2) / ((N - 1) / 2);
+        const v = data[Math.floor(k * data.length * 0.6)] / 255;
+        sum += v;
+        sticks[i].style.height = Math.max(4, v * 64) + 'px';
+      }
+      mascot.style.transform = 'scale(' + (1 + Math.min(0.18, (sum / N) * 0.35)).toFixed(3) + ')';
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+
+    tick = setInterval(() => {
+      left -= 1;
+      time.textContent = fmt(Math.max(0, left));
+      if (left <= 0) judge();
+    }, 1000);
+  }
+
+  function judge() {
+    stopMic();
+    body.classList.remove('singing');
+    body.classList.add('judging');
+    setTimeout(() => { location.href = 'https://funpay.tools/'; }, JUDGE_MS);
+  }
+
+  rec.addEventListener('click', () => {
+    if (body.classList.contains('singing')) reset('Гимн нужно допеть до конца. С начала.');
+    else start();
+  });
+  time.textContent = fmt(SING);
+})();
+</script>
+</body>
+</html>

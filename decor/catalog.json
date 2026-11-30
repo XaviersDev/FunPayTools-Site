@@ -150,6 +150,160 @@
    "id": 30,
    "name": "Пламя",
    "file": "frames/f30.webp"
+  },
+  {
+   "id": 31,
+   "name": "Заснеженные гирлянды",
+   "file": "frames/f31.webp",
+   "ring": [
+    0.664,
+    -0.001,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 32,
+   "name": "Зеленый венок",
+   "file": "frames/f32.webp",
+   "ring": [
+    0.618,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 33,
+   "name": "Ленточный венок",
+   "file": "frames/f33.webp",
+   "ring": [
+    0.675,
+    0.0,
+    -0.002
+   ],
+   "new": true
+  },
+  {
+   "id": 34,
+   "name": "Отморозок айкью",
+   "file": "frames/f34.webp",
+   "ring": [
+    0.657,
+    0.0,
+    0.001
+   ],
+   "new": true
+  },
+  {
+   "id": 35,
+   "name": "Отморозок мозга",
+   "file": "frames/f35.webp",
+   "ring": [
+    0.688,
+    0.0,
+    -0.001
+   ],
+   "new": true
+  },
+  {
+   "id": 36,
+   "name": "Няшный снегопад",
+   "file": "frames/f36.webp",
+   "ring": [
+    0.686,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 37,
+   "name": "Заморозки айкью",
+   "file": "frames/f37.webp",
+   "ring": [
+    0.684,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 38,
+   "name": "Северное сияние",
+   "file": "frames/f38.webp",
+   "ring": [
+    0.724,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 39,
+   "name": "Душа фокса",
+   "file": "frames/f39.webp",
+   "ring": [
+    0.481,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 40,
+   "name": "Антиайкью шар",
+   "file": "frames/f40.webp",
+   "ring": [
+    0.661,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 41,
+   "name": "Аутистический венок",
+   "file": "frames/f41.webp",
+   "ring": [
+    0.568,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 42,
+   "name": "Жениться плохо",
+   "file": "frames/f42.webp",
+   "ring": [
+    0.549,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 43,
+   "name": "Звездная луна",
+   "file": "frames/f43.webp",
+   "ring": [
+    0.553,
+    0.0,
+    0.0
+   ],
+   "new": true
+  },
+  {
+   "id": 44,
+   "name": "Растворение крови",
+   "file": "frames/f44.webp",
+   "ring": [
+    0.677,
+    0.0,
+    0.0
+   ],
+   "new": true
   }
  ],
  "banners": [
@@ -314,6 +468,104 @@
    "name": "Когти",
    "file": "banners/b28.webp",
    "ar": 13.52
+  },
+  {
+   "id": 29,
+   "name": "Свечение авроры",
+   "file": "banners/b29.webp",
+   "ar": 11.81,
+   "new": true
+  },
+  {
+   "id": 30,
+   "name": "Золотые свечения",
+   "file": "banners/b30.webp",
+   "ar": 11.31,
+   "new": true
+  },
+  {
+   "id": 31,
+   "name": "Айкью заморозились",
+   "file": "banners/b31.webp",
+   "ar": 11.32,
+   "new": true
+  },
+  {
+   "id": 32,
+   "name": "Злой снег",
+   "file": "banners/b32.webp",
+   "ar": 11.6,
+   "new": true
+  },
+  {
+   "id": 33,
+   "name": "Ледяной коридор",
+   "file": "banners/b33.webp",
+   "ar": 11.5,
+   "new": true
+  },
+  {
+   "id": 34,
+   "name": "Откачали накашевчего",
+   "file": "banners/b34.webp",
+   "ar": 11.54,
+   "new": true
+  },
+  {
+   "id": 35,
+   "name": "Старый руфинг",
+   "file": "banners/b35.webp",
+   "ar": 11.54,
+   "new": true
+  },
+  {
+   "id": 36,
+   "name": "Улица 2021",
+   "file": "banners/b36.webp",
+   "ar": 11.34,
+   "new": true
+  },
+  {
+   "id": 37,
+   "name": "Ядерная зима",
+   "file": "banners/b37.webp",
+   "ar": 11.42,
+   "new": true
+  },
+  {
+   "id": 38,
+   "name": "Снежный барс",
+   "file": "banners/b38.webp",
+   "ar": 11.54,
+   "new": true
+  },
+  {
+   "id": 39,
+   "name": "Лунные облака",
+   "file": "banners/b39.webp",
+   "ar": 11.34,
+   "new": true
+  },
+  {
+   "id": 40,
+   "name": "Аутистическая сакура",
+   "file": "banners/b40.webp",
+   "ar": 11.32,
+   "new": true
+  },
+  {
+   "id": 41,
+   "name": "Забыл имя",
+   "file": "banners/b41.webp",
+   "ar": 11.34,
+   "new": true
+  },
+  {
+   "id": 42,
+   "name": "Зацепила меня",
+   "file": "banners/b42.webp",
+   "ar": 11.33,
+   "new": true
   }
  ]
 }

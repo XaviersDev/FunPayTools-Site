@@ -198,20 +198,20 @@
   {
    "id": 35,
    "name": "Отморозок мозга",
-   "file": "frames/f35.webp",
+   "file": "frames/f35_v2.webp",
    "ring": [
-    0.688,
+    0.677,
     0.0,
-    -0.001
+    0.0
    ],
    "new": true
   },
   {
    "id": 36,
    "name": "Няшный снегопад",
-   "file": "frames/f36.webp",
+   "file": "frames/f36_v2.webp",
    "ring": [
-    0.686,
+    0.707,
     0.0,
     0.0
    ],
@@ -231,9 +231,9 @@
   {
    "id": 38,
    "name": "Северное сияние",
-   "file": "frames/f38.webp",
+   "file": "frames/f38_v2.webp",
    "ring": [
-    0.724,
+    0.729,
     0.0,
     0.0
    ],
@@ -242,9 +242,9 @@
   {
    "id": 39,
    "name": "Душа фокса",
-   "file": "frames/f39.webp",
+   "file": "frames/f39_v2.webp",
    "ring": [
-    0.481,
+    0.546,
     0.0,
     0.0
    ],
@@ -264,9 +264,9 @@
   {
    "id": 41,
    "name": "Аутистический венок",
-   "file": "frames/f41.webp",
+   "file": "frames/f41_v2.webp",
    "ring": [
-    0.568,
+    0.556,
     0.0,
     0.0
    ],
@@ -275,9 +275,9 @@
   {
    "id": 42,
    "name": "Жениться плохо",
-   "file": "frames/f42.webp",
+   "file": "frames/f42_v2.webp",
    "ring": [
-    0.549,
+    0.546,
     0.0,
     0.0
    ],

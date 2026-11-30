@@ -6,12 +6,12 @@
    "id": "fpt-pro",
    "on": true,
    "weight": 1,
-   "duration": 90,
-   "image": "assets/hero-android.png",
-   "title": "FunPay Tools PRO",
-   "text": "Автоответы с ИИ, автовыдача 24/7, автоподнятие, демпинг цен и цветной ник, который видят все пользователи FunPay Tools.\n\nPRO работает сразу в приложении, расширении и на компьютере. Покупай. Кстати, если хочешь чтобы тут была твоя реклама, покупай у @AlliSighs",
+   "duration": 3,
+   "image": "assets/ads_solovpn.png",
+   "title": "Solo VPN",
+   "text": "SOLO VPN. Много локаций. Три дня бесплатно! Ищи в Telegram.",
    "button": "Подробнее",
-   "url": "https://funpay.tools/"
+   "url": "https://t.me/solovpnrbot"
   }
  ]
 }

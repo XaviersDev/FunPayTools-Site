@@ -304,6 +304,17 @@
     0
    ],
    "new": true
+  },
+  {
+   "id": 45,
+   "name": "Шапка Деда Мороза",
+   "file": "frames/f45.webp",
+   "ring": [
+    0.6,
+    0,
+    0.17
+   ],
+   "new": true
   }
  ],
  "banners": [

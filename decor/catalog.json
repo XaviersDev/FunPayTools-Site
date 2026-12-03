@@ -1,571 +1,571 @@
 {
-  "base": "https://funpay.tools/decor/",
-  "frames": [
-    {
-      "id": 1,
-      "name": "Красный неон",
-      "file": "frames/f01.webp"
-    },
-    {
-      "id": 2,
-      "name": "Голубой неон",
-      "file": "frames/f02.webp"
-    },
-    {
-      "id": 3,
-      "name": "Фиолетовый неон",
-      "file": "frames/f03.webp"
-    },
-    {
-      "id": 4,
-      "name": "Оранжевый неон",
-      "file": "frames/f04.webp"
-    },
-    {
-      "id": 5,
-      "name": "Неоновый градиент",
-      "file": "frames/f05.webp"
-    },
-    {
-      "id": 6,
-      "name": "Серебряная орбита",
-      "file": "frames/f06.webp"
-    },
-    {
-      "id": 7,
-      "name": "Солнечная вспышка",
-      "file": "frames/f07.webp"
-    },
-    {
-      "id": 8,
-      "name": "Нимб",
-      "file": "frames/f08.webp"
-    },
-    {
-      "id": 9,
-      "name": "Молния",
-      "file": "frames/f09.webp"
-    },
-    {
-      "id": 10,
-      "name": "Чёрные розы",
-      "file": "frames/f10.webp"
-    },
-    {
-      "id": 11,
-      "name": "Белые розы",
-      "file": "frames/f11.webp"
-    },
-    {
-      "id": 12,
-      "name": "Фиолетовые розы",
-      "file": "frames/f12.webp"
-    },
-    {
-      "id": 13,
-      "name": "Лисичка",
-      "file": "frames/f13.webp"
-    },
-    {
-      "id": 14,
-      "name": "Чёрная кошка",
-      "file": "frames/f14.webp"
-    },
-    {
-      "id": 15,
-      "name": "Белая кошка",
-      "file": "frames/f15.webp"
-    },
-    {
-      "id": 16,
-      "name": "Бирюзовый вихрь",
-      "file": "frames/f16.webp"
-    },
-    {
-      "id": 17,
-      "name": "Листва",
-      "file": "frames/f17.webp"
-    },
-    {
-      "id": 18,
-      "name": "Полумесяц",
-      "file": "frames/f18.webp"
-    },
-    {
-      "id": 19,
-      "name": "Крылья",
-      "file": "frames/f19.webp"
-    },
-    {
-      "id": 20,
-      "name": "Клыки",
-      "file": "frames/f20.webp"
-    },
-    {
-      "id": 21,
-      "name": "Бабочки",
-      "file": "frames/f21.webp"
-    },
-    {
-      "id": 22,
-      "name": "Галактика",
-      "file": "frames/f22.webp"
-    },
-    {
-      "id": 23,
-      "name": "Звёздная орбита",
-      "file": "frames/f23.webp"
-    },
-    {
-      "id": 24,
-      "name": "Планета",
-      "file": "frames/f24.webp"
-    },
-    {
-      "id": 25,
-      "name": "Комета",
-      "file": "frames/f25.webp"
-    },
-    {
-      "id": 26,
-      "name": "Сакура",
-      "file": "frames/f26.webp"
-    },
-    {
-      "id": 27,
-      "name": "Ветка с луной",
-      "file": "frames/f27.webp"
-    },
-    {
-      "id": 28,
-      "name": "Талисман",
-      "file": "frames/f28.webp"
-    },
-    {
-      "id": 29,
-      "name": "Лёд",
-      "file": "frames/f29.webp"
-    },
-    {
-      "id": 30,
-      "name": "Пламя",
-      "file": "frames/f30.webp"
-    },
-    {
-      "id": 31,
-      "name": "Заснеженные гирлянды",
-      "file": "frames/f31.webp",
-      "ring": [
-        0.664,
-        -0.001,
-        0
-      ],
-      "new": true
-    },
-    {
-      "id": 32,
-      "name": "Зеленый венок",
-      "file": "frames/f32.webp",
-      "ring": [
-        0.618,
-        0,
-        0
-      ],
-      "new": true
-    },
-    {
-      "id": 33,
-      "name": "Ленточный венок",
-      "file": "frames/f33.webp",
-      "ring": [
-        0.675,
-        0,
-        -0.002
-      ],
-      "new": true
-    },
-    {
-      "id": 34,
-      "name": "Отморозок айкью",
-      "file": "frames/f34.webp",
-      "ring": [
-        0.657,
-        0,
-        0.001
-      ],
-      "new": true
-    },
-    {
-      "id": 35,
-      "name": "Отморозок мозга",
-      "file": "frames/f35_v2.webp",
-      "ring": [
-        0.677,
-        0,
-        0
-      ],
-      "new": true
-    },
-    {
-      "id": 36,
-      "name": "Няшный снегопад",
-      "file": "frames/f36_v2.webp",
-      "ring": [
-        0.707,
-        0,
-        0
-      ],
-      "new": true
-    },
-    {
-      "id": 37,
-      "name": "Заморозки айкью",
-      "file": "frames/f37.webp",
-      "ring": [
-        0.684,
-        0,
-        0
-      ],
-      "new": true
-    },
-    {
-      "id": 38,
-      "name": "Северное сияние",
-      "file": "frames/f38_v2_editor.png",
-      "ring": [
-        0.1806,
-        0,
-        -0.0224
-      ],
-      "new": true
-    },
-    {
-      "id": 39,
-      "name": "Душа фокса",
-      "file": "frames/f39_v2.webp",
-      "ring": [
-        0.1402,
-        -0.0087,
-        -0.0217
-      ],
-      "new": true
-    },
-    {
-      "id": 40,
-      "name": "Антиайкью шар",
-      "file": "frames/f40.webp",
-      "ring": [
-        0.661,
-        0,
-        0
-      ],
-      "new": true
-    },
-    {
-      "id": 41,
-      "name": "Аутистический венок",
-      "file": "frames/f41_v2_editor.png",
-      "ring": [
-        0.141,
-        0,
-        -0.0087
-      ],
-      "new": true
-    },
-    {
-      "id": 42,
-      "name": "Жениться плохо",
-      "file": "frames/f42_v2_editor.png",
-      "ring": [
-        0.144,
-        0.0134,
-        -0.0045
-      ],
-      "new": true
-    },
-    {
-      "id": 43,
-      "name": "Звездная луна",
-      "file": "frames/f43.webp",
-      "ring": [
-        0.553,
-        0,
-        0
-      ],
-      "new": true
-    },
-    {
-      "id": 44,
-      "name": "Растворение крови",
-      "file": "frames/f44.webp",
-      "ring": [
-        0.677,
-        0,
-        0
-      ],
-      "new": true
-    }
-  ],
-  "banners": [
-    {
-      "id": 1,
-      "name": "Белые розы",
-      "file": "banners/b01.webp",
-      "ar": 13.68
-    },
-    {
-      "id": 2,
-      "name": "Красный фонарь",
-      "file": "banners/b02.webp",
-      "ar": 13.3
-    },
-    {
-      "id": 3,
-      "name": "Мотылёк",
-      "file": "banners/b03.webp",
-      "ar": 13.49
-    },
-    {
-      "id": 4,
-      "name": "Лесное озеро",
-      "file": "banners/b04.webp",
-      "ar": 13.12
-    },
-    {
-      "id": 5,
-      "name": "Ночное небо",
-      "file": "banners/b05.webp",
-      "ar": 13.12
-    },
-    {
-      "id": 6,
-      "name": "Чёрные розы",
-      "file": "banners/b06.webp",
-      "ar": 13.12
-    },
-    {
-      "id": 7,
-      "name": "Фиолетовая волна",
-      "file": "banners/b07.webp",
-      "ar": 13.49
-    },
-    {
-      "id": 8,
-      "name": "Красная сакура",
-      "file": "banners/b08.webp",
-      "ar": 14.49
-    },
-    {
-      "id": 9,
-      "name": "Светлячки",
-      "file": "banners/b09.webp",
-      "ar": 14.49
-    },
-    {
-      "id": 10,
-      "name": "Розовая сакура",
-      "file": "banners/b10.webp",
-      "ar": 13.87
-    },
-    {
-      "id": 11,
-      "name": "Пламя",
-      "file": "banners/b11.webp",
-      "ar": 14.71
-    },
-    {
-      "id": 12,
-      "name": "Витраж",
-      "file": "banners/b12.webp",
-      "ar": 14.28
-    },
-    {
-      "id": 14,
-      "name": "Паутина",
-      "file": "banners/b14.webp",
-      "ar": 13.87
-    },
-    {
-      "id": 15,
-      "name": "Неоновые лучи",
-      "file": "banners/b15.webp",
-      "ar": 13.49
-    },
-    {
-      "id": 16,
-      "name": "Бирюзовая сеть",
-      "file": "banners/b16.webp",
-      "ar": 13.68
-    },
-    {
-      "id": 17,
-      "name": "Кровавая луна",
-      "file": "banners/b17.webp",
-      "ar": 13.04
-    },
-    {
-      "id": 18,
-      "name": "Глаза",
-      "file": "banners/b18.webp",
-      "ar": 13.19
-    },
-    {
-      "id": 19,
-      "name": "Сердце",
-      "file": "banners/b19.webp",
-      "ar": 13.69
-    },
-    {
-      "id": 20,
-      "name": "Лунный замок",
-      "file": "banners/b20.webp",
-      "ar": 14.6
-    },
-    {
-      "id": 21,
-      "name": "Вороны",
-      "file": "banners/b21.webp",
-      "ar": 15.87
-    },
-    {
-      "id": 22,
-      "name": "Призрачная роза",
-      "file": "banners/b22.webp",
-      "ar": 16.34
-    },
-    {
-      "id": 23,
-      "name": "Бабочки",
-      "file": "banners/b23.webp",
-      "ar": 16.34
-    },
-    {
-      "id": 24,
-      "name": "Руки",
-      "file": "banners/b24.webp",
-      "ar": 15.42
-    },
-    {
-      "id": 25,
-      "name": "Снежный барс",
-      "file": "banners/b25.webp",
-      "ar": 16.34
-    },
-    {
-      "id": 26,
-      "name": "Алый взгляд",
-      "file": "banners/b26.webp",
-      "ar": 15.64
-    },
-    {
-      "id": 27,
-      "name": "Белый волк",
-      "file": "banners/b27.webp",
-      "ar": 14.8
-    },
-    {
-      "id": 28,
-      "name": "Когти",
-      "file": "banners/b28.webp",
-      "ar": 13.52
-    },
-    {
-      "id": 29,
-      "name": "Свечение авроры",
-      "file": "banners/b29.webp",
-      "ar": 11.81,
-      "new": true
-    },
-    {
-      "id": 30,
-      "name": "Золотые свечения",
-      "file": "banners/b30.webp",
-      "ar": 11.31,
-      "new": true
-    },
-    {
-      "id": 31,
-      "name": "Айкью заморозились",
-      "file": "banners/b31.webp",
-      "ar": 11.32,
-      "new": true
-    },
-    {
-      "id": 32,
-      "name": "Злой снег",
-      "file": "banners/b32.webp",
-      "ar": 11.6,
-      "new": true
-    },
-    {
-      "id": 33,
-      "name": "Ледяной коридор",
-      "file": "banners/b33.webp",
-      "ar": 11.5,
-      "new": true
-    },
-    {
-      "id": 34,
-      "name": "Откачали накашевчего",
-      "file": "banners/b34.webp",
-      "ar": 11.54,
-      "new": true
-    },
-    {
-      "id": 35,
-      "name": "Старый руфинг",
-      "file": "banners/b35.webp",
-      "ar": 11.54,
-      "new": true
-    },
-    {
-      "id": 36,
-      "name": "Улица 2021",
-      "file": "banners/b36.webp",
-      "ar": 11.34,
-      "new": true
-    },
-    {
-      "id": 37,
-      "name": "Ядерная зима",
-      "file": "banners/b37.webp",
-      "ar": 11.42,
-      "new": true
-    },
-    {
-      "id": 38,
-      "name": "Снежный барс",
-      "file": "banners/b38.webp",
-      "ar": 11.54,
-      "new": true
-    },
-    {
-      "id": 39,
-      "name": "Лунные облака",
-      "file": "banners/b39.webp",
-      "ar": 11.34,
-      "new": true
-    },
-    {
-      "id": 40,
-      "name": "Аутистическая сакура",
-      "file": "banners/b40.webp",
-      "ar": 11.32,
-      "new": true
-    },
-    {
-      "id": 41,
-      "name": "Забыл имя",
-      "file": "banners/b41.webp",
-      "ar": 11.34,
-      "new": true
-    },
-    {
-      "id": 42,
-      "name": "Зацепила меня",
-      "file": "banners/b42.webp",
-      "ar": 11.33,
-      "new": true
-    }
-  ]
+ "base": "https://funpay.tools/decor/",
+ "frames": [
+  {
+   "id": 1,
+   "name": "Красный неон",
+   "file": "frames/f01.webp"
+  },
+  {
+   "id": 2,
+   "name": "Голубой неон",
+   "file": "frames/f02.webp"
+  },
+  {
+   "id": 3,
+   "name": "Фиолетовый неон",
+   "file": "frames/f03.webp"
+  },
+  {
+   "id": 4,
+   "name": "Оранжевый неон",
+   "file": "frames/f04.webp"
+  },
+  {
+   "id": 5,
+   "name": "Неоновый градиент",
+   "file": "frames/f05.webp"
+  },
+  {
+   "id": 6,
+   "name": "Серебряная орбита",
+   "file": "frames/f06.webp"
+  },
+  {
+   "id": 7,
+   "name": "Солнечная вспышка",
+   "file": "frames/f07.webp"
+  },
+  {
+   "id": 8,
+   "name": "Нимб",
+   "file": "frames/f08.webp"
+  },
+  {
+   "id": 9,
+   "name": "Молния",
+   "file": "frames/f09.webp"
+  },
+  {
+   "id": 10,
+   "name": "Чёрные розы",
+   "file": "frames/f10.webp"
+  },
+  {
+   "id": 11,
+   "name": "Белые розы",
+   "file": "frames/f11.webp"
+  },
+  {
+   "id": 12,
+   "name": "Фиолетовые розы",
+   "file": "frames/f12.webp"
+  },
+  {
+   "id": 13,
+   "name": "Лисичка",
+   "file": "frames/f13.webp"
+  },
+  {
+   "id": 14,
+   "name": "Чёрная кошка",
+   "file": "frames/f14.webp"
+  },
+  {
+   "id": 15,
+   "name": "Белая кошка",
+   "file": "frames/f15.webp"
+  },
+  {
+   "id": 16,
+   "name": "Бирюзовый вихрь",
+   "file": "frames/f16.webp"
+  },
+  {
+   "id": 17,
+   "name": "Листва",
+   "file": "frames/f17.webp"
+  },
+  {
+   "id": 18,
+   "name": "Полумесяц",
+   "file": "frames/f18.webp"
+  },
+  {
+   "id": 19,
+   "name": "Крылья",
+   "file": "frames/f19.webp"
+  },
+  {
+   "id": 20,
+   "name": "Клыки",
+   "file": "frames/f20.webp"
+  },
+  {
+   "id": 21,
+   "name": "Бабочки",
+   "file": "frames/f21.webp"
+  },
+  {
+   "id": 22,
+   "name": "Галактика",
+   "file": "frames/f22.webp"
+  },
+  {
+   "id": 23,
+   "name": "Звёздная орбита",
+   "file": "frames/f23.webp"
+  },
+  {
+   "id": 24,
+   "name": "Планета",
+   "file": "frames/f24.webp"
+  },
+  {
+   "id": 25,
+   "name": "Комета",
+   "file": "frames/f25.webp"
+  },
+  {
+   "id": 26,
+   "name": "Сакура",
+   "file": "frames/f26.webp"
+  },
+  {
+   "id": 27,
+   "name": "Ветка с луной",
+   "file": "frames/f27.webp"
+  },
+  {
+   "id": 28,
+   "name": "Талисман",
+   "file": "frames/f28.webp"
+  },
+  {
+   "id": 29,
+   "name": "Лёд",
+   "file": "frames/f29.webp"
+  },
+  {
+   "id": 30,
+   "name": "Пламя",
+   "file": "frames/f30.webp"
+  },
+  {
+   "id": 31,
+   "name": "Заснеженные гирлянды",
+   "file": "frames/f31.webp",
+   "ring": [
+    0.664,
+    -0.001,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 32,
+   "name": "Зеленый венок",
+   "file": "frames/f32.webp",
+   "ring": [
+    0.618,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 33,
+   "name": "Ленточный венок",
+   "file": "frames/f33.webp",
+   "ring": [
+    0.675,
+    0,
+    -0.002
+   ],
+   "new": true
+  },
+  {
+   "id": 34,
+   "name": "Отморозок айкью",
+   "file": "frames/f34.webp",
+   "ring": [
+    0.657,
+    0,
+    0.001
+   ],
+   "new": true
+  },
+  {
+   "id": 35,
+   "name": "Отморозок мозга",
+   "file": "frames/f35_v2.webp",
+   "ring": [
+    0.677,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 36,
+   "name": "Няшный снегопад",
+   "file": "frames/f36_v2.webp",
+   "ring": [
+    0.707,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 37,
+   "name": "Заморозки айкью",
+   "file": "frames/f37.webp",
+   "ring": [
+    0.684,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 38,
+   "name": "Северное сияние",
+   "file": "frames/f38_mx7okvyk.webp",
+   "ring": [
+    0.8039,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 39,
+   "name": "Душа фокса",
+   "file": "frames/f39_mx7okvyk.webp",
+   "ring": [
+    0.6812,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 40,
+   "name": "Антиайкью шар",
+   "file": "frames/f40.webp",
+   "ring": [
+    0.661,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 41,
+   "name": "Аутистический венок",
+   "file": "frames/f41_mx7okvyk.webp",
+   "ring": [
+    0.6775,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 42,
+   "name": "Жениться плохо",
+   "file": "frames/f42_mx7okvyk.webp",
+   "ring": [
+    0.7082,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 43,
+   "name": "Звездная луна",
+   "file": "frames/f43.webp",
+   "ring": [
+    0.553,
+    0,
+    0
+   ],
+   "new": true
+  },
+  {
+   "id": 44,
+   "name": "Растворение крови",
+   "file": "frames/f44.webp",
+   "ring": [
+    0.677,
+    0,
+    0
+   ],
+   "new": true
+  }
+ ],
+ "banners": [
+  {
+   "id": 1,
+   "name": "Белые розы",
+   "file": "banners/b01.webp",
+   "ar": 13.68
+  },
+  {
+   "id": 2,
+   "name": "Красный фонарь",
+   "file": "banners/b02.webp",
+   "ar": 13.3
+  },
+  {
+   "id": 3,
+   "name": "Мотылёк",
+   "file": "banners/b03.webp",
+   "ar": 13.49
+  },
+  {
+   "id": 4,
+   "name": "Лесное озеро",
+   "file": "banners/b04.webp",
+   "ar": 13.12
+  },
+  {
+   "id": 5,
+   "name": "Ночное небо",
+   "file": "banners/b05.webp",
+   "ar": 13.12
+  },
+  {
+   "id": 6,
+   "name": "Чёрные розы",
+   "file": "banners/b06.webp",
+   "ar": 13.12
+  },
+  {
+   "id": 7,
+   "name": "Фиолетовая волна",
+   "file": "banners/b07.webp",
+   "ar": 13.49
+  },
+  {
+   "id": 8,
+   "name": "Красная сакура",
+   "file": "banners/b08.webp",
+   "ar": 14.49
+  },
+  {
+   "id": 9,
+   "name": "Светлячки",
+   "file": "banners/b09.webp",
+   "ar": 14.49
+  },
+  {
+   "id": 10,
+   "name": "Розовая сакура",
+   "file": "banners/b10.webp",
+   "ar": 13.87
+  },
+  {
+   "id": 11,
+   "name": "Пламя",
+   "file": "banners/b11.webp",
+   "ar": 14.71
+  },
+  {
+   "id": 12,
+   "name": "Витраж",
+   "file": "banners/b12.webp",
+   "ar": 14.28
+  },
+  {
+   "id": 14,
+   "name": "Паутина",
+   "file": "banners/b14.webp",
+   "ar": 13.87
+  },
+  {
+   "id": 15,
+   "name": "Неоновые лучи",
+   "file": "banners/b15.webp",
+   "ar": 13.49
+  },
+  {
+   "id": 16,
+   "name": "Бирюзовая сеть",
+   "file": "banners/b16.webp",
+   "ar": 13.68
+  },
+  {
+   "id": 17,
+   "name": "Кровавая луна",
+   "file": "banners/b17.webp",
+   "ar": 13.04
+  },
+  {
+   "id": 18,
+   "name": "Глаза",
+   "file": "banners/b18.webp",
+   "ar": 13.19
+  },
+  {
+   "id": 19,
+   "name": "Сердце",
+   "file": "banners/b19.webp",
+   "ar": 13.69
+  },
+  {
+   "id": 20,
+   "name": "Лунный замок",
+   "file": "banners/b20.webp",
+   "ar": 14.6
+  },
+  {
+   "id": 21,
+   "name": "Вороны",
+   "file": "banners/b21.webp",
+   "ar": 15.87
+  },
+  {
+   "id": 22,
+   "name": "Призрачная роза",
+   "file": "banners/b22.webp",
+   "ar": 16.34
+  },
+  {
+   "id": 23,
+   "name": "Бабочки",
+   "file": "banners/b23.webp",
+   "ar": 16.34
+  },
+  {
+   "id": 24,
+   "name": "Руки",
+   "file": "banners/b24.webp",
+   "ar": 15.42
+  },
+  {
+   "id": 25,
+   "name": "Снежный барс",
+   "file": "banners/b25.webp",
+   "ar": 16.34
+  },
+  {
+   "id": 26,
+   "name": "Алый взгляд",
+   "file": "banners/b26.webp",
+   "ar": 15.64
+  },
+  {
+   "id": 27,
+   "name": "Белый волк",
+   "file": "banners/b27.webp",
+   "ar": 14.8
+  },
+  {
+   "id": 28,
+   "name": "Когти",
+   "file": "banners/b28.webp",
+   "ar": 13.52
+  },
+  {
+   "id": 29,
+   "name": "Свечение авроры",
+   "file": "banners/b29.webp",
+   "ar": 11.81,
+   "new": true
+  },
+  {
+   "id": 30,
+   "name": "Золотые свечения",
+   "file": "banners/b30.webp",
+   "ar": 11.31,
+   "new": true
+  },
+  {
+   "id": 31,
+   "name": "Айкью заморозились",
+   "file": "banners/b31.webp",
+   "ar": 11.32,
+   "new": true
+  },
+  {
+   "id": 32,
+   "name": "Злой снег",
+   "file": "banners/b32.webp",
+   "ar": 11.6,
+   "new": true
+  },
+  {
+   "id": 33,
+   "name": "Ледяной коридор",
+   "file": "banners/b33.webp",
+   "ar": 11.5,
+   "new": true
+  },
+  {
+   "id": 34,
+   "name": "Откачали накашевчего",
+   "file": "banners/b34.webp",
+   "ar": 11.54,
+   "new": true
+  },
+  {
+   "id": 35,
+   "name": "Старый руфинг",
+   "file": "banners/b35.webp",
+   "ar": 11.54,
+   "new": true
+  },
+  {
+   "id": 36,
+   "name": "Улица 2021",
+   "file": "banners/b36.webp",
+   "ar": 11.34,
+   "new": true
+  },
+  {
+   "id": 37,
+   "name": "Ядерная зима",
+   "file": "banners/b37.webp",
+   "ar": 11.42,
+   "new": true
+  },
+  {
+   "id": 38,
+   "name": "Снежный барс",
+   "file": "banners/b38.webp",
+   "ar": 11.54,
+   "new": true
+  },
+  {
+   "id": 39,
+   "name": "Лунные облака",
+   "file": "banners/b39.webp",
+   "ar": 11.34,
+   "new": true
+  },
+  {
+   "id": 40,
+   "name": "Аутистическая сакура",
+   "file": "banners/b40.webp",
+   "ar": 11.32,
+   "new": true
+  },
+  {
+   "id": 41,
+   "name": "Забыл имя",
+   "file": "banners/b41.webp",
+   "ar": 11.34,
+   "new": true
+  },
+  {
+   "id": 42,
+   "name": "Зацепила меня",
+   "file": "banners/b42.webp",
+   "ar": 11.33,
+   "new": true
+  }
+ ]
 }

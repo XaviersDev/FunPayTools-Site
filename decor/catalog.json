@@ -308,11 +308,11 @@
   {
    "id": 45,
    "name": "Шапка Деда Мороза",
-   "file": "frames/f45.webp",
+   "file": "frames/f45_mx8s7mha.webp",
    "ring": [
-    0.6,
+    0.478,
     0,
-    0.17
+    0
    ],
    "new": true
   }

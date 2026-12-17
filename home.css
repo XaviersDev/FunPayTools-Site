@@ -52,7 +52,8 @@ img { display: block; max-width: 100%; height: auto; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
 .brand img { border-radius: 8px; box-shadow: 0 0 0 1px #D6E4F5; }
 .nav-links { display: flex; gap: 26px; margin-left: auto; font-size: 14.5px; color: var(--muted); }
-.nav-links a { position: relative; transition: color .2s; }
+.nav-links a { position: relative; transition: color .2s; white-space: nowrap; }
+.brand span { white-space: nowrap; }
 .nav-links a::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px;
     background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
@@ -484,6 +485,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---------------------------------------------------------------- телефон и планшет */
 /* четыре кнопки скачивания: на средних экранах чуть плотнее */
 @media (max-width: 1180px) {
+    .nav-links { gap: 18px; }
     .seg { padding: 16px 18px; gap: 9px; }
     .f-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

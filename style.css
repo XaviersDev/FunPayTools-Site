@@ -1104,3 +1104,7 @@ td span[style*="255, 255, 255"] {
     color: #ef4444 !important;
     opacity: 1 !important;
 }
+
+@media (max-width: 1060px) {
+    .nav-wiki { display: none; }
+}
